@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Bootstrap",
+    "version": "5.3.8",
+    "license": "MIT (Bootstrap Authors)",
+    "source": "https://raw.githubusercontent.com/twbs/bootstrap/v5.3.8/",
+    "files": [
+      {
+        "path": "public/assets/vendor/bootstrap/5.3.8/css/bootstrap.min.css",
+        "upstream": "dist/css/bootstrap.min.css",
+        "bytes": 232111,
+        "sha256": "d85327d99c7a3ee1f9b5d0500d1370acea3ad2db39c163c2f51f232baedbdede"
+      },
+      {
+        "path": "public/assets/vendor/bootstrap/5.3.8/LICENSE",
+        "upstream": "LICENSE",
+        "bytes": 1093,
+        "sha256": "4620c84ad5ce8602ff65640ed6b7c8b78ebb9e036584f0ebc1ccc88206a4bb51"
+      }
+    ]
+  },
+  {
+    "name": "Inter",
+    "version": "4.1",
+    "license": "OFL-1.1 (Inter Project Authors)",
+    "source": "https://raw.githubusercontent.com/rsms/inter/v4.1/",
+    "files": [
+      {
+        "path": "public/assets/fonts/inter/InterVariable.woff2",
+        "upstream": "docs/font-files/InterVariable.woff2",
+        "bytes": 352240,
+        "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+      },
+      {
+        "path": "public/assets/fonts/inter/OFL.txt",
+        "upstream": "LICENSE.txt",
+        "bytes": 4380,
+        "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+      }
+    ]
+  },
+  {
+    "name": "JetBrains Mono",
+    "version": "2.304",
+    "license": "OFL-1.1 (JetBrains Mono Project Authors)",
+    "source": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/",
+    "files": [
+      {
+        "path": "public/assets/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2",
+        "upstream": "fonts/webfonts/JetBrainsMono-Regular.woff2",
+        "bytes": 92164,
+        "sha256": "a9cb1cd82332b23a47e3a1239d25d13c86d16c4220695e34b243effa999f45f2"
+      },
+      {
+        "path": "public/assets/fonts/jetbrains-mono/OFL.txt",
+        "upstream": "OFL.txt",
+        "bytes": 4399,
+        "sha256": "30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad"
+      }
+    ]
+  },
+  {
+    "name": "Lucide",
+    "version": "0.468.0",
+    "license": "ISC and MIT (Lucide contributors and Cole Bemis)",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/",
+    "files": [
+      {
+        "path": "public/assets/vendor/lucide/0.468.0/LICENSE",
+        "upstream": "LICENSE",
+        "bytes": 880,
+        "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc"
+      },
+      {
+        "path": "public/assets/vendor/lucide/0.468.0/icons/sun.svg",
+        "upstream": "icons/sun.svg",
+        "bytes": 485,
+        "sha256": "a3955c8b0425fcc5c9ba12d2bdd77fe53b2cd5dd05e7742a56f342e996fb2ef8"
+      },
+      {
+        "path": "public/assets/vendor/lucide/0.468.0/icons/moon.svg",
+        "upstream": "icons/moon.svg",
+        "bytes": 258,
+        "sha256": "47503477c9c6848eeaff01c324093e1a04a7d264220f580662d92f229eaa428e"
+      },
+      {
+        "path": "public/assets/vendor/lucide/0.468.0/icons/monitor.svg",
+        "upstream": "icons/monitor.svg",
+        "bytes": 346,
+        "sha256": "d1a443233345724859de8e4fb48968ba91e885e12ddbd710701548bd91b39428"
+      },
+      {
+        "path": "public/assets/vendor/lucide/0.468.0/icons/circle-check.svg",
+        "upstream": "icons/circle-check.svg",
+        "bytes": 273,
+        "sha256": "3e519680ab8e2a8ad8f56a340c10d61957d872237aaa868cf324b0900a74f384"
+      },
+      {
+        "path": "public/assets/vendor/lucide/0.468.0/icons/triangle-alert.svg",
+        "upstream": "icons/triangle-alert.svg",
+        "bytes": 345,
+        "sha256": "4866f38b8560d410f21e3226413e0b77997b6dfbb6931fadfe0a0d5aef9ffeb4"
+      },
+      {
+        "path": "public/assets/vendor/lucide/0.468.0/FEATHER-LICENSE",
+        "upstream": "https://raw.githubusercontent.com/feathericons/feather/v4.29.2/LICENSE",
+        "bytes": 1082,
+        "sha256": "308028e93fcf84972523cdf6e616f73168546b4953895f516d01287f16fe7bee"
+      }
+    ]
+  }
+]

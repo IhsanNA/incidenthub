@@ -1,0 +1,81 @@
+.ih-kicker {
+  font: 600 12px Inter, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ih-link);
+  margin-bottom: 8px;
+}
+.ih-palette { display: flex; border-radius: 8px; overflow: hidden; }
+.ih-palette span { width: 28px; height: 36px; }
+.ih-wash { background: var(--ih-wash); }
+.ih-soft { background: var(--ih-soft); }
+.ih-accent { background: var(--ih-accent); }
+.ih-primary { background: var(--ih-primary); }
+.ih-hover { background: var(--ih-hover); }
+.ih-deep { background: var(--ih-deep); }
+
+.ih-flow ol, .ih-badges {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+  gap: 12px;
+}
+.ih-flow li, .ih-badges li {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  gap: 8px;
+  --tone: var(--ih-low);
+}
+.ih-flow li:not(:last-child) { flex: auto; }
+.ih-flow li:not(:last-child)::after {
+  content: '';
+  flex: auto;
+  height: 2px;
+  background: var(--ih-border);
+}
+.ih-flow li:nth-child(2), .ih-badges li:nth-child(2) { --tone: var(--ih-high); }
+.ih-flow li:nth-child(3), .ih-badges li:nth-child(3) { --tone: var(--ih-medium); }
+.ih-flow li:nth-child(4) { --tone: var(--ih-info); }
+.ih-flow li:nth-child(5) { --tone: var(--ih-success); }
+.ih-badges li:first-child { --tone: var(--ih-critical); }
+.ih-step, .ih-badges li {
+  background: color-mix(in srgb, var(--tone) 9%, var(--ih-panel));
+  border: 1px solid color-mix(in srgb, var(--tone) 40%, var(--ih-panel));
+}
+.ih-step {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font: 13px var(--ih-mono);
+}
+.ih-badges { flex-wrap: wrap; }
+.ih-badges li {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.ih-badges li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.ih-badges span { font: 12px var(--ih-mono); }
+.ih-type div { display: grid; margin-top: 16px; gap: 4px; }
+.ih-type span { color: var(--ih-copy); font-size: 13px; }
+.ih-type strong { font-size: 20px; letter-spacing: -.025em; }
+@media (max-width: 840px) {
+  .ih-flow ol { flex-wrap: wrap; }
+  .ih-flow li:not(:last-child) { flex: none; }
+  .ih-flow li:not(:last-child)::after { display: none; }
+}
+@media (max-width: 600px) {
+  .ih-flow ol { flex-direction: column; gap: 8px; }
+  .ih-badges { gap: 8px; }
+  .ih-badges li { gap: 5px; padding: 6px; }
+}

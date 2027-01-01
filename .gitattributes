@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.woff2 binary
+public/assets/vendor/** -text
+public/assets/fonts/** -text

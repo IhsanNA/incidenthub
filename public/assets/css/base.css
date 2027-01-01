@@ -1,0 +1,31 @@
+@font-face {
+  font-family: Inter;
+  src: url('../fonts/inter/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrains-mono/JetBrainsMono-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+body {
+  background: var(--ih-bg);
+  color: var(--ih-text);
+  font: 400 14px/1.55 Inter, sans-serif;
+}
+h1, h2, p, ul, ol { margin: 0; }
+h1, h2 { font-weight: 680; letter-spacing: -.035em; }
+h1 { font-size: clamp(28px, 4vw, 32px); }
+h2 { font-size: 19px; }
+p, footer { color: var(--ih-copy); }
+h1 + p, h2 + p { margin-top: 6px; }
+code { font: 16px var(--ih-mono); color: var(--ih-link); }
+:focus-visible, .ih-themes input:focus-visible + span, .btn:focus-visible, .form-control:focus, .form-select:focus {
+  outline: 3px solid var(--ih-link);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
