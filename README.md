@@ -23,7 +23,18 @@ operations are planned for later sessions. No production URL or release exists.
 4. No database, Composer install, npm install or build is needed. An optional
    private config/local.php can follow config/local.example.php. Without an override
    the environment label defaults to production and errors remain private.
-5. Run the [basic checks](docs/TESTING.md). See the [development record](docs/sessions/session-01/DEVELOPMENT.md).
+5. Run the [foundation and QA checks](docs/TESTING.md). The browser regression
+   runs locally with an existing Chrome Headless binary.
+
+## Session 01 evidence
+
+- [Implementation and visual review](docs/sessions/session-01/DEVELOPMENT.md)
+- [Independent QA and accessibility correction](docs/sessions/session-01/QA_REPORT.md)
+- [Final verification and handoff](docs/sessions/session-01/FINAL_REPORT.md)
+
+The [Foundation run for 6cc101c](https://github.com/IhsanNA/incidenthub/actions/runs/53241014739)
+passed on PHP 8.4 and 8.5. Deployment remains blocked pending academic approval
+and verification of a host that protects private application files.
 
 ## Coursework and delivery
 
