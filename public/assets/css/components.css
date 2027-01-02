@@ -1,0 +1,60 @@
+.ih-panel {
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--ih-border);
+  border-radius: 12px;
+  background: var(--ih-panel);
+  box-shadow: 0 2px 4px #0f172a05;
+}
+.ih-themes {
+  display: flex;
+  padding: var(--ih-unit);
+  border: 1px solid var(--ih-border);
+  border-radius: 12px;
+  background: var(--ih-bg);
+}
+.ih-themes span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px clamp(6px, 2vw, 14px);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 560;
+  cursor: pointer;
+  transition: background-color 160ms;
+}
+.ih-themes img { width: 16px; }
+.ih-themes span:hover { background: var(--ih-border); }
+.ih-themes :checked + span { background: var(--ih-primary); color: white; }
+[data-bs-theme="dark"] .ih-themes img, .ih-themes :checked + span img { filter: invert(1); }
+form label { display: block; margin: 16px 0 6px; font-weight: 580; }
+.form-control, .form-select, .form-control:focus, .form-select:focus, .btn {
+  min-height: 42px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--ih-text);
+  background-color: var(--ih-panel);
+  border-color: var(--ih-control);
+}
+form .d-flex { margin-top: 20px; }
+.btn { padding-inline: 16px; font-weight: 600; }
+.btn.ih-primary { background: var(--ih-primary); color: white; border-color: transparent; }
+.btn.ih-primary:hover, .btn.ih-primary:active { background: var(--ih-hover); color: white; }
+.btn.ih-secondary:hover { background: var(--ih-bg); border-color: var(--ih-link); color: var(--ih-link); }
+.ih-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 16px;
+  background: color-mix(in srgb, var(--ih-medium) 10%, var(--ih-panel));
+  border-left: 4px solid var(--ih-medium);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.ih-notice img { width: 20px; }
+[data-bs-theme="dark"] .ih-notice img { filter: invert(1); }
+.ih-notice.is-success {
+  border-color: var(--ih-success);
+  background: color-mix(in srgb, var(--ih-success) 10%, var(--ih-panel));
+}

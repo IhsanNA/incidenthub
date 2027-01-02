@@ -1,0 +1,47 @@
+name: Foundation
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.4', '8.5']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - name: PHP syntax and foundation
+        run: |
+          php -v
+          php -l $(find app config public tests/php -name '*.php')
+          php tests/php/foundation.php
+          php tests/php/qa-config.php
+      - name: JavaScript and asset integrity
+        run: |
+          node --version
+          find public/assets/js scripts tests/js -type f -print0 | xargs -0 -n1 node --check
+          node --test tests/js/*.test.mjs
+          node scripts/check-assets.mjs
+      - name: Loopback HTTP smoke
+        run: |
+          php -S 127.0.0.1:8080 -t public &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8080/ -o /dev/null
+          node tests/js/http.mjs http://127.0.0.1:8080
+          node tests/js/qa-http.mjs http://127.0.0.1:8080
