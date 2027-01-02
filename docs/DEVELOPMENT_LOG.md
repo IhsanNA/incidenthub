@@ -26,3 +26,12 @@ successful Foundation run 53165058538. [Independent QA](sessions/session-01/QA_R
 confirmed the runtime and CI criteria and reopened S01-AC-023 for the light
 skip link. S01-QA-001 remains open. Only tests and QA records changed.
 Owner QA checkpoint and a separate remediation decision are pending.
+
+## 2027-01-02 · Session 01 · Stage 04
+
+Verified QA checkpoint 80d918f and successful Foundation run 53167963867.
+Reproduced S01-QA-001, scoped the existing link token to the skip link and
+confirmed 7.554:1 Light and 12.623:1 Dark in Chrome. Added a browser regression
+and integrated the two QA scripts into the PHP matrix and loopback checks.
+[Remediation evidence](sessions/session-01/QA_REPORT.md) records local resolution.
+Checkpoint 03, its remote CI and Stage 05 remain pending.

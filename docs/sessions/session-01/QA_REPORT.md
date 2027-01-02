@@ -206,3 +206,60 @@ tests/php/qa-config.php only. No fixes included. No staging, commit, push,
 deployment, database activity or dependency installation by the reviewer.
 After owner checkpoint confirmation and separate approval, prioritize the one
 open contrast finding in Stage 04. Do not begin final verification yet.
+
+## Stage 04 · Remediation and regression · 2027-01-02 WIB
+
+**S01-QA-001 · MEDIUM · RESOLVED locally.** The Stage 03 register above
+remains the original 25 checks, 24 PASS and one FAIL. The owner committed
+that evidence as 80d918f5fa4b0c3f5d0b64a56ce335a4fdc24f58. Before editing
+application CSS, the new Chrome regression reproduced X3 against that baseline
+at 1440 and 320 CSS px. Bootstrap's ordinary link color was too light for
+the body surface. The single scoped rule in public/assets/css/base.css now
+applies the existing --ih-link token to the visually hidden main-content
+anchor. No markup, palette or focus behavior changed.
+
+| System theme | Effective background | Original text and ratio | Resolved token and measured ratio |
+|---|---|---|---|
+| Light | #F8FAFC | #0D6EFD · 4.302:1 | #4338CA · 7.554:1 |
+| Dark | #0B1120 | #6EA8FE · 7.797:1 | #C7D2FE · 12.623:1 |
+
+The browser measured both resolved token values before the change and actual
+computed foreground colors after it. Threshold comparisons use unrounded
+relative luminance. See ../../TESTING.md for the reproducible commands.
+
+| Check | Evidence | Result |
+|---|---|---|
+| BF-01 | Expected reproduction. Before the fix, Chrome failed only the two Light contrast assertions | PASS |
+| BF-02 | Light 7.554:1 at both widths, above 4.5 | PASS |
+| BF-03 | Dark 12.623:1 at both widths, above 4.5 | PASS |
+| BF-04 | System remained selected and followed both emulated OS modes | PASS |
+| BF-05 | First Tab revealed Skip to content in each fresh page | PASS |
+| BF-06 | Focus outline active with positive width. Reduced motion button transition 0s | PASS |
+| BF-07 | Enter changed location hash to #main | PASS |
+| BF-08 | Following Tab focused the Message input | PASS |
+| BF-09 | Link bounds inside viewport above header, no horizontal overflow. Hidden width and header/main offsets returned to initial values | PASS |
+| BF-10 | Diff limited application changes to anchor color. Both original branding hashes retained. Tokens, fonts, components and theme code unchanged | PASS |
+| BF-11 | tests/js/skip-link.mjs failed before and passed after with the same Chrome and four combinations | PASS |
+| BF-12 | Lerd PHP 8.5.12 lint on 11 files, native tests, Node syntax and unit suites, shell, API, headers, private paths and all 13 dependency hashes passed | PASS |
+| BF-13 | QA config and all five QA HTTP cases passed. Both HTTP scripts passed on Lerd and temporary PHP loopback, unsupported target rejected. fy-tool parsed the workflow | PASS |
+
+Lerd request lenses reported no issues for the eight Chrome page responses
+before and after. The existing desktop portal startup warning recurred. The
+browser regression is local only. It does not assert full WCAG compliance.
+
+The approved coverage improvement adds qa-config.php to each PHP matrix job
+and qa-http.mjs to the existing loopback step. The latter validates the exact
+origin before any request and preserves manual redirect handling. The temporary
+loopback server ran inside Lerd with PHP 8.5.12 and Node 24.22.1 and was stopped
+after both suites. No new dependency, database or deployment.
+
+[Implementation CI](https://github.com/IhsanNA/incidenthub/actions/runs/53165058538)
+covered 7ca52f6. [QA checkpoint CI](https://github.com/IhsanNA/incidenthub/actions/runs/53167963867)
+matched 80d918f5fa4b0c3f5d0b64a56ce335a4fdc24f58. Both earlier runs succeeded
+on PHP 8.4 and 8.5 under the previous workflow. Stage 04 remote CI is NOT RUN.
+
+**Current local acceptance: 30/30 PASS.** S01-AC-023 now passes from BF-02
+through BF-11 plus the Stage 03 semantics evidence. The other 29 results remain
+supported by the original matrix, including AC-027 for the verified checkpoint.
+No additional visual approval requested. Owner checkpoint 03, updated remote
+matrix results and separate Stage 05 verification remain pending.

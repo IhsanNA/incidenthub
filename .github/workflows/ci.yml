@@ -30,6 +30,7 @@ jobs:
           php -v
           php -l $(find app config public tests/php -name '*.php')
           php tests/php/foundation.php
+          php tests/php/qa-config.php
       - name: JavaScript and asset integrity
         run: |
           node --version
@@ -43,3 +44,4 @@ jobs:
           trap 'kill "$server"' EXIT
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8080/ -o /dev/null
           node tests/js/http.mjs http://127.0.0.1:8080
+          node tests/js/qa-http.mjs http://127.0.0.1:8080

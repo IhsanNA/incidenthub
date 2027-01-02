@@ -21,6 +21,7 @@ h2 { font-size: 19px; }
 p, footer { color: var(--ih-copy); }
 h1 + p, h2 + p { margin-top: 6px; }
 code { font: 16px var(--ih-mono); color: var(--ih-link); }
+a.visually-hidden-focusable[href="#main"] { color: var(--ih-link); }
 :focus-visible, .ih-themes input:focus-visible + span, .btn:focus-visible, .form-control:focus, .form-select:focus {
   outline: 3px solid var(--ih-link);
   outline-offset: 3px;

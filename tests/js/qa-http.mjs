@@ -1,8 +1,9 @@
-// Session 01 edge cases. Only the approved local host is in scope.
+// Restrict edge cases to the local site and the CI loopback server.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-const origin = 'http://incidenthub.test';
+const origin = process.argv[2] ?? 'http://incidenthub.test';
+assert.ok(['http://incidenthub.test', 'http://127.0.0.1:8080'].includes(origin), 'Unsupported HTTP test target');
 const endpoint = '/api/index.php?';
 const health = 'resource=system&action=health';
 const request = (path, method = 'GET') => fetch(origin + path, { method, redirect: 'manual' });

@@ -6,16 +6,44 @@ or a compatible newer Node. No npm installation is required.
 ```sh
 lerd php -l $(find app config public tests/php -name '*.php')
 lerd php tests/php/foundation.php
+lerd php tests/php/qa-config.php
 find public/assets/js scripts tests/js -type f -print0 | xargs -0 -n1 node --check
 node --test tests/js/*.test.mjs
 node scripts/check-assets.mjs
 node tests/js/http.mjs
+node tests/js/qa-http.mjs
 ```
 
-The last check requires the confirmed local incidenthub.test site with public/
-as document root. The script allows only that site or the CI loopback URL.
-It checks status codes, JSON, headers and inaccessible private paths. It sends
-unsupported methods only to the read-only health route. Never target production.
+The last two scripts default to the local Lerd site with public/ as document
+root. They reject other targets except the exact loopback URL below. The QA
+suite also verifies shell methods and encoded private paths. Never target
+production. qa-config.php uses disposable files outside the project.
+
+To reproduce the CI HTTP step, run these commands in one environment with
+PHP and Node sharing the same loopback network. Start the temporary server
+in one terminal, run both Node commands in a second and stop the server
+with Ctrl+C when finished.
+
+```sh
+php -S 127.0.0.1:8080 -t public
+node tests/js/http.mjs http://127.0.0.1:8080
+node tests/js/qa-http.mjs http://127.0.0.1:8080
+```
+
+## Local skip-link regression
+
+Pass an existing Chrome Headless executable. The following example expects
+one matching cached binary. No browser installation or public debug port is needed.
+
+```sh
+node tests/js/skip-link.mjs ~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell
+```
+
+The script uses a temporary profile, emulates both System color schemes at
+1440 and 320 px and dispatches Tab, Enter and Tab. It checks the effective
+opaque background, actual focused text contrast (4.5:1 minimum), focus outline,
+skip destination, next input, hidden layout and reduced motion. This browser
+test stays outside the CI matrix. Use the printed request IDs with Lerd lenses.
 
 For a basic browser smoke check use an isolated temporary browser profile,
 capture browser and network errors, load the page at 1440, 768, 390 and 320 px,
